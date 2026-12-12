@@ -64,26 +64,25 @@ permissions to read input events. These permissions are dropped after startup.
 ## Usage
 
 ```
-wshowkeys [-b|-f|-s #RRGGBB[AA]] [-F font] [-t timeout]
+wshowkeys [-s #RRGGBB[AA]] [-F font] [-t timeout]
     [-a top|left|right|bottom] [-m margin] [-o output]
 ```
 
-- *-b #RRGGBB[AA]*: set background color
-- *-f #RRGGBB[AA]*: set foreground color
-- *-s #RRGGBB[AA]*: set color for special keys
+- *-s #RRGGBB[AA]*: set the accent/modifier color. All mouse shading,
+  highlights and regular text colors are derived from it automatically
 - *-F font*: set font (Pango format, e.g. 'monospace 24')
 - *-t timeout*: set timeout before clearing old keystrokes(ms)
 - *-a top|left|right|bottom*: anchor the keystrokes to an edge. May be specified
   twice.
 - *-m margin*: set a margin (in pixels) from the nearest edge
-- *-l lenmax*: set the key layer max length(px)
+- *-l lenmax*: set the fixed overlay width in pixels
 - *-o output*: request wshowkeys is shown on the specified output
   (unimplemented)
-- *-M*: show modifier keys
-- *-U*: show mouse buttons
-- *-S*: show scroll direction
+- *-M*: show the mouse visualization attached to the right edge, including
+  mouse buttons, scrolling and the Ctrl/Alt/Shift indicators
+- *-H height*: set the mouse visualization height in pixels (default: 96)
 
 example:
 ```bash
-wshowkeys -a bottom -F 'Sans Bold 30' -s '#B5B520ff' -f  '#ecd29cff' -b '#201B1488' -l 600 -t 500 -M -U -S
+wshowkeys -a bottom -F 'Sans Bold 30' -s '#B5B520ff' -l 600 -t 500 -M -H 96
 ```
