@@ -41,14 +41,14 @@ void wayshowkey_config_init(struct wayshowkey_config *config) {
 	*config = (struct wayshowkey_config){
 		.foreground = 0xFFFFFFFF,
 		.background = 0x00000000,
-		.accent = 0xAAAAAAFF,
-		.font = "Sans Bold 40",
-		.timeout_ms = 200,
-		.max_width = 800,
+		.accent = 0xB5B520FF,
+		.font = "Sans Bold 30",
+		.timeout_ms = 500,
+		.max_width = 600,
 		.mouse_height = 96,
 		.margin = 32,
-		.anchor = 0,
-		.show_mouse = false,
+		.anchor = WAYSHOWKEY_ANCHOR_BOTTOM | WAYSHOWKEY_ANCHOR_RIGHT,
+		.show_mouse = true,
 	};
 }
 
