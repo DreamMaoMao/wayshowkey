@@ -1,5 +1,7 @@
 # wayshowkey
 
+https://github.com/user-attachments/assets/857318f1-8e3f-4f85-a1a7-46986679fe53
+
 Displays key presses on screen in supported Wayland compositors. The overlay
 uses the `wlr_layer_shell_v1` protocol and is intended for screencasts,
 presentations, and live demonstrations.
@@ -91,7 +93,7 @@ wayshowkey [-s #RRGGBB[AA]] [-F font] [-t timeout]
 Example:
 
 ```bash
-wayshowkey -a bottom -F 'Sans Bold 30' -s '#B5B520ff' -l 600 -t 500 -M -H 96
+	wayshowkey -a bottom -a right -F 'Sans Bold 30' -s '#B5B520ff' -l 600 -t 500 -M 
 ```
 
 ## Source layout
