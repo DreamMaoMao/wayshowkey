@@ -1,5 +1,5 @@
 {
-  description = "wshowkeys - show your key presses on screen";
+  description = "wayshowkey - show your key presses on screen";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -19,8 +19,8 @@
       in
       {
         packages.default = pkgs.stdenv.mkDerivation {
-          pname = "wshowkeys";
-          version = "0.1.0";
+          pname = "wayshowkey";
+          version = "0.1.1";
 
           src = ./.;
 
@@ -39,6 +39,7 @@
             pango
             wayland
             wayland-protocols
+            udev
             libxkbcommon
           ];
 
@@ -50,15 +51,15 @@
               Note: this tool requires root permissions to read input events,
               but these permissions are dropped after startup. The NixOS
               module exposed by this flake provides such a setuid binary
-              (use `programs.wshowkeys.enable = true;`).
+              (use `programs.wayshowkey.enable = true;`).
             '';
-            homepage = "https://github.com/DreamMaoMao/wshowkeys";
+            homepage = "https://github.com/DreamMaoMao/wayshowkey";
             license = with licenses; [
               gpl3Only
               mit
             ];
             platforms = platforms.linux;
-            mainProgram = "wshowkeys";
+            mainProgram = "wayshowkey";
           };
         };
 
@@ -80,12 +81,12 @@
             ...
           }:
           let
-            cfg = config.programs.wshowkeys;
+            cfg = config.programs.wayshowkey;
           in
           {
-            options.programs.wshowkeys = {
-              enable = lib.mkEnableOption "wshowkeys";
-              package = lib.mkPackageOption pkgs "wshowkeys" {
+            options.programs.wayshowkey = {
+              enable = lib.mkEnableOption "wayshowkey";
+              package = lib.mkPackageOption pkgs "wayshowkey" {
                 default = self.packages.${pkgs.system}.default;
               };
             };
@@ -93,7 +94,7 @@
             config = lib.mkIf cfg.enable {
               environment.systemPackages = [ cfg.package ];
 
-              security.wrappers.wshowkeys = {
+              security.wrappers.wayshowkey = {
                 setuid = true;
                 owner = "root";
                 group = "root";

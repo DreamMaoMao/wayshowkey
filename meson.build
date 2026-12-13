@@ -1,5 +1,5 @@
 project(
-	'wshowkeys',
+	'wayshowkey',
 	'c',
 	version: '0.1.1',
 	license: 'GPL',
@@ -47,23 +47,32 @@ wayland_client = dependency('wayland-client')
 wayland_protos = dependency('wayland-protocols')
 xkbcommon      = dependency('xkbcommon')
 
-rt = cc.find_library('rt')
-
 subdir('protocols')
 
 executable(
-	'wshowkeys',
+	'wayshowkey',
 	files(
-		'main.c',
-    'devmgr.c'
+		'src/main.c',
+		'src/app.c',
+		'src/config.c',
+		'src/display/display.c',
+		'src/input/history.c',
+		'src/input/indicator.c',
+		'src/input/input.c',
+		'src/input/key_name.c',
+		'src/privileged/devmgr.c',
+		'src/render/buffer.c',
+		'src/render/mouse.c',
+		'src/render/render.c',
+		'src/render/text.c',
 	),
+	include_directories: include_directories('src'),
 	dependencies: [
 		cairo,
 		client_protos,
 		libinput,
 		pango,
 		pangocairo,
-		rt,
 		udev,
 		wayland_client,
 		wayland_protos,

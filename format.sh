@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
 
-clang-format -i *.c -i *.h 
+find src -type f \( -name '*.c' -o -name '*.h' \) -print0 |
+    xargs -0 clang-format -i
